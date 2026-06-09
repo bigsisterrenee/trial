@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PACU Airway Equipment & Protocols</title>
+    
+    <!-- Modern Native CSS Stylesheet (100% Offline & Firewall Proof) -->
+    <style>
+        :root {
+            --primary: #1e40af;       /* blue-800 */
+            --primary-dark: #1e3a8a;  /* blue-900 */
+            --primary-light: #eff6ff; /* blue-50 */
+            --accent: #0f766e;        /* teal-700 */
+            --accent-light: #f0fdfa;  /* teal-50 */
+            --accent-dark: #115e59;
+            --danger: #be123c;        /* rose-700 */
+            --danger-light: #fff1f2;  /* rose-50 */
+            --warning: #b45309;       /* amber-700 */
+            --warning-light: #fef3c7; /* amber-50 */
+            --text-dark: #0f172a;     /* slate-900 */
+            --text-muted: #64748b;    /* slate-500 */
+            --bg-light: #f8fafc;      /* slate-50 */
+            --border-color: #e2e8f0;  /* slate-200 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-h-screen: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+            padding-bottom: 80px; /* Space for mobile bottom nav */
+        }
+
+        /* Desktop Adjustments */
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 24px;
+            }
+        }
+
+        /* Header Navigation Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .brand-icon-wrapper {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .brand-text-main {
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: -0.025em;
+            display: block;
+        }
+
+        @media (min-width: 400px) {
+            .brand-text-main { font-size: 16px; }
+        }
+
+        .brand-text-sub {
+            font-size: 10px;
+            color: #93c5fd;
+            display: block;
+            margin-top: -2px;
+        }
+
+        .desktop-badge {
+            display: none;
+            background-color: rgba(30, 58, 138, 0.4);
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            border-radius: 9999px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media (min-width: 768px) {
+            .desktop-badge { display: flex; }
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #34d399;
+            border-radius: 50%;
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        }
+
+        /* Mobile Bottom Nav Styles */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+            z-index: 40;
+        }
+
+        @media (min-width: 768px) {
+            .bottom-nav { display: none; }
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+        }
+
+        /* Grid & Containers Layout */
+        .main-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .main-content { padding: 32px 24px; }
+        }
+
+        /* Quick Action Cards */
+        .action-banner {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .action-banner { grid-template-columns: 1fr 1fr; }
+        }
+
+        .action-card {
+            border: none;
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 108px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .action-card:active {
+            transform: scale(0.98);
+        }
+
+        .action-card-escalation {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .action-card-emergency {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+        }
+
+        .action-card-content {
+            z-index: 10;
+            padding-right: 16px;
+        }
+
+        .action-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .action-card-desc {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .action-card-icon {
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Header Filters Section */
+        .filter-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .filter-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .filter-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        @media (min-width: 768px) {
+            .filter-title { font-size: 24px; }
+        }
+
+        .filter-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        @media (min-width: 768px) {
+            .filter-subtitle { font-size: 14px; }
+        }
+
+        .filter-selector-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-btn {
+            flex: 1;
+            min-width: 50px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            color: var(--text-dark);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: all 0.15s;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Equipment Cards Styles */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .equipment-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .equipment-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .equipment-card {
+            background-color: white;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .eq-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .eq-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .eq-status {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .eq-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 6px;
+        }
+
+        .eq-maker {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .eq-svg-container {
+            background-color: #f1f5f9;
+            height: 192px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .eq-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.4);
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+            cursor: pointer;
+        }
+
+        .equipment-card:hover .eq-overlay {
+            opacity: 1;
+        }
+
+        .eq-overlay-btn {
+            background-color: white;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 12px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .eq-locations-panel {
+            padding: 20px;
+        }
+
+        .eq-locations-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .eq-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .eq-tag {
+            background-color: var(--primary-light);
+            border: 1px solid #dbeafe;
+            color: var(--primary-dark);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .eq-action-panel {
+            padding: 16px 20px 20px;
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .eq-action-btn {
+            width: 100%;
+            background-color: var(--text-dark);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: background-color 0.15s;
+        }
+
+        .eq-action-btn:active {
+            background-color: #1e293b;
+            transform: scale(0.98);
+        }
+
+        /* Setup view styles */
+        .setup-header {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        @media (min-width: 768px) {
+            .setup-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 24px;
+            }
+        }
+
+        .setup-info-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .back-btn:active {
+            background-color: var(--bg-light);
+        }
+
+        .setup-pathway-indicators {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .setup-pathway-active {
+            color: var(--primary);
+        }
+
+        .setup-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-top: 2px;
+        }
+
+        @media (min-width: 768px) {
+            .setup-title { font-size: 24px; }
+        }
+
+        .setup-progress-wrapper {
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .setup-progress-wrapper { width: 256px; }
+        }
+
+        .setup-progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            background-color: #f1f5f9;
+            height: 10px;
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(to right, #2563eb, var(--primary));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Setup Screen Checklist Layout split */
+        .setup-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (min-width: 1024px) {
+            .setup-layout { grid-template-columns: 7fr 5fr; }
+        }
+
+        .setup-card-left {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .setup-card-header {
+            padding: 16px;
+            background-color: var(--bg-light);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .setup-card-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .setup-card-title { font-size: 16px; }
+        }
+
+        .reset-btn {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            color: var(--danger);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .reset-btn:active {
+            background-color: var(--danger-light);
+        }
+
+        .steps-container {
+            max-height: 450px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (min-width: 768px) {
+            .steps-container { max-height: 600px; }
+        }
+
+        .step-row {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: start;
+            gap: 14px;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .step-row:active {
+            background-color: var(--bg-light);
+        }
+
+        .step-row.checked {
+            background-color: rgba(239, 246, 255, 0.5);
+        }
+
+        .checkbox-container {
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid #cbd5e1;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            transition: all 0.15s;
+        }
+
+        .step-row.checked .custom-checkbox {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .step-info-block {
+            flex-grow: 1;
+        }
+
+        .step-number-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+
+        .step-num-text {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .step-badge-status {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 13px;
+        }
+
+        @media (min-width: 768px) {
+            .step-title { font-size: 15px; }
+        }
+
+        .step-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 1px;
+            line-height: 1.4;
+        }
+
+        @media (min-width: 768px) {
+            .step-desc { font-size: 13px; }
+        }
+
+        .success-box {
+            padding: 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .success-icon-wrapper {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: success-bounce 0.8s infinite alternate;
+        }
+
+        @keyframes success-bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+
+        .success-title {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .success-desc {
+            font-size: 11px;
+            opacity: 0.9;
+            max-width: 320px;
+        }
+
+        .success-return-btn {
+            background-color: white;
+            color: #047857;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        /* Screen Simulator Styles (Right Panel) */
+        .simulator-panel {
+            background-color: #0f172a;
+            border-radius: 16px;
+            border: 4px solid #475569;
+            overflow: hidden;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+        }
+
+        .sim-bezel {
+            background-color: #1e293b;
+            padding: 10px 16px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sim-bezel-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sim-indicator-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--danger);
+            border-radius: 50%;
+            animation: beacon-animation 1s infinite alternate;
+        }
+
+        @keyframes beacon-animation {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .sim-bezel-sub {
+            font-size: 8px;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .sim-display-area {
+            padding: 20px;
+            height: 256px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: radial-gradient(circle at center, #020617, #0f172a);
+        }
+
+        /* Custom Modal Layouts */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-container {
+            background-color: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            max-height: 85vh;
+        }
+
+        .modal-header {
+            padding: 16px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header-escalation {
+            background: linear-gradient(to right, #f59e0b, #d97706);
+        }
+
+        .modal-header-emergency {
+            background: linear-gradient(to right, #e11d48, #be123c);
+        }
+
+        .modal-header-calibrate {
+            background: #0f172a;
+        }
+
+        .modal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-icon-wrapper {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        @media (min-width: 640px) {
+            .modal-title { font-size: 18px; }
+        }
+
+        .modal-subtitle {
+            font-size: 10px;
+            opacity: 0.9;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            opacity: 0.8;
+            padding: 4px;
+        }
+
+        .modal-close-btn:hover {
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 16px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            font-size: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .modal-body { padding: 24px; font-size: 14px; }
+        }
+
+        .modal-footer {
+            padding: 12px 16px;
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* Flowchart Stages Grids */
+        .escalation-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .escalation-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .escalation-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .stage-box {
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border-width: 1px;
+            border-style: solid;
+        }
+
+        .stage-1 { background-color: #ecfdf5; border-color: #a7f3d0; color: #064e3b; }
+        .stage-2 { background-color: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+        .stage-3 { background-color: #fffbeb; border-color: #fde68a; color: #78350f; }
+        .stage-4 { background-color: #fff1f2; border-color: #fecdd3; color: #4c0519; }
+
+        .stage-num-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .stage-1 .stage-num-badge { background-color: #059669; }
+        .stage-2 .stage-num-badge { background-color: #2563eb; }
+        .stage-3 .stage-num-badge { background-color: #d97706; }
+        .stage-4 .stage-num-badge { background-color: #e11d48; }
+
+        .stage-title {
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .stage-desc {
+            font-size: 10px;
+            line-height: 1.4;
+            opacity: 0.9;
+        }
+
+        /* Emergency Kit Grid */
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 480px) {
+            .emergency-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 768px) {
+            .emergency-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .kit-item {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (min-width: 480px) {
+            .kit-item {
+                flex-direction: column;
+                text-align: center;
+                justify-content: space-between;
+                height: 100%;
+            }
+        }
+
+        .kit-icon-wrapper {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kit-red { background-color: #fee2e2; color: #b91c1c; }
+        .kit-blue { background-color: #dbeafe; color: #1d4ed8; }
+        .kit-emerald { background-color: #d1fae5; color: #047857; }
+        .kit-purple { background-color: #f3e8ff; color: #6b21a8; }
+
+        .kit-item-title {
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--text-dark);
+        }
+
+        .kit-item-desc {
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.3;
+            margin-top: 1px;
+        }
+
+        .kit-badge {
+            font-size: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 1px 6px;
+            border-radius: 9999px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+
+        .kit-red-badge { background-color: #fef2f2; color: #991b1b; }
+        .kit-blue-badge { background-color: #f0f9ff; color: #1e40af; }
+        .kit-emerald-badge { background-color: #f0fdf4; color: #166534; }
+        .kit-purple-badge { background-color: #faf5ff; color: #581c87; }
+
+        /* General Helper Utilities */
+        .hidden { display: none !important; }
+        .tip-box {
+            background-color: var(--primary-light);
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+        }
+        .tip-icon {
+            color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .tip-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 13px;
+        }
+        .tip-desc {
+            font-size: 11px;
+            color: #1e40af;
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Brand -->
+            <div class="brand" onclick="goHome()">
+                <div class="brand-icon-wrapper">
+                    <!-- Inline SVG Lung Icon -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #67e8f9;">
+                        <path d="M12 2v20M12 5C7 5 3 8 3 13s4 8 9 8M12 5c5 0 9 3 9 8s-4 8-9 8"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-text-main">PACU Clinical Portal</span>
+                    <span class="brand-text-sub">Airway & Ventilator Quick Guides</span>
+                </div>
+            </div>
+
+            <!-- Global Status Badge (Desktop) -->
+            <div class="desktop-badge">
+                <span class="pulse-dot"></span>
+                <span>System Ready</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation Bar (Fixed 100% locally rendered) -->
+    <div class="bottom-nav">
+        <button id="nav-btn-home" onclick="goHome()" class="nav-btn active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Dashboard</span>
+        </button>
+        <button id="nav-btn-setup" onclick="openActiveSetup()" class="nav-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.886H3.82l4.773 3.47L6.68 18.24l5.32-3.865 5.32 3.865-1.913-5.884 4.773-3.47h-6.268z"/>
+            </svg>
+            <span>Setup Guide</span>
+        </button>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        
+        <!-- ================= PAGE 1: HOME DASHBOARD ================= -->
+        <div id="page-home" class="page-container">
+            
+            <!-- Quick Actions Grid -->
+            <div class="action-banner">
+                <!-- Action Card 1: Escalation Pathway -->
+                <button onclick="toggleModal('escalation', true)" class="action-card action-card-escalation">
+                    <div class="action-card-content">
+                        <h3 class="action-card-title">Airway Escalation</h3>
+                        <p class="action-card-desc">Clinical guidelines & airway escalation pathways.</p>
+                    </div>
+                    <div class="action-card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- Action Card 2: Emergency Intubation -->
+                <button onclick="toggleModal('emergency', true)" class="action-card action-card-emergency">
+                    <div class="action-card-content">
+                        <h3 class="action-card-title">Emergency Intubation</h3>
+                        <p class="action-card-desc">Rapid sequence induction (RSI) kit checkouts.</p>
+                    </div>
+                    <div class="action-card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Filter Header Selector -->
+            <div class="filter-header">
+                <div>
+                    <h1 class="filter-title">Airway Equipment Inventory</h1>
+                    <p class="filter-subtitle">Select any equipment below to view step-by-step setup checklists and operational procedures.</p>
+                </div>
+                <div>
+                    <span class="filter-selector-label">Filter Location:</span>
+                    <div class="filter-buttons">
+                        <button onclick="setFilter('ALL')" id="filter-all" class="filter-btn active">All</button>
+                        <button onclick="setFilter('T2 PACU')" id="filter-t2" class="filter-btn">T2</button>
+                        <button onclick="setFilter('T4 PACU')" id="filter-t4" class="filter-btn">T4</button>
+                        <button onclick="setFilter('T6 PACU')" id="filter-t6" class="filter-btn">T6</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment Cards Grid -->
+            <div class="equipment-grid">
+                
+                <!-- Card 1: Ventilator SERVO-U -->
+                <div id="card-servo" class="equipment-card">
+                    <div>
+                        <div class="eq-header">
+                            <div>
+                                <span class="eq-badge">Ventilator</span>
+                                <h2 class="eq-name">Ventilator Servo-U</h2>
+                                <p class="eq-maker">Maquet / Getinge</p>
+                            </div>
+                            <span class="eq-status">
+                                <span class="pulse-dot"></span>
+                                <span>Ready</span>
+                            </span>
+                        </div>
+
+                        <!-- Custom Embedded SVG Vector Illustration of SERVO-U -->
+                        <div class="eq-svg-container" onclick="openSetup('servo')">
+                            <div class="eq-overlay">
+                                <button class="eq-overlay-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span>Open Setup Guide</span>
+                                </button>
+                            </div>
+                            <svg width="130" height="180" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="35" y="180" width="90" height="20" rx="6" fill="#94a3b8"/>
+                                <rect x="40" y="170" width="80" height="12" fill="#cbd5e1"/>
+                                <circle cx="48" cy="205" r="10" fill="#1e293b"/>
+                                <circle cx="48" cy="205" r="4" fill="#38bdf8"/>
+                                <circle cx="112" cy="205" r="10" fill="#1e293b"/>
+                                <circle cx="112" cy="205" r="4" fill="#38bdf8"/>
+                                <rect x="65" y="90" width="30" height="80" fill="#475569"/>
+                                <rect x="70" y="90" width="20" height="80" fill="#cbd5e1"/>
+                                <rect x="45" y="55" width="70" height="40" rx="4" fill="#1e293b"/>
+                                <rect x="49" y="59" width="62" height="32" rx="2" fill="#334155"/>
+                                <rect x="35" y="10" width="90" height="50" rx="4" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
+                                <rect x="39" y="14" width="82" height="42" rx="2" fill="#000000"/>
+                                <rect x="44" y="24" width="72" height="12" rx="1" fill="#f97316" opacity="0.9"/>
+                                <text x="50" y="32" fill="#ffffff" font-family="system-ui" font-size="6" font-weight="bold">STANDBY</text>
+                                <circle cx="60" cy="75" r="6" fill="#38bdf8"/>
+                                <circle cx="60" cy="75" r="3" fill="#cbd5e1"/>
+                                <circle cx="100" cy="75" r="6" fill="#34d399"/>
+                                <circle cx="100" cy="75" r="3" fill="#cbd5e1"/>
+                                <path d="M 60 75 Q 40 120 70 145" stroke="#38bdf8" stroke-width="3" fill="none" opacity="0.7"/>
+                                <path d="M 100 75 Q 120 120 90 145" stroke="#34d399" stroke-width="3" fill="none" opacity="0.7"/>
+                            </svg>
+                        </div>
+
+                        <!-- Locations Panel -->
+                        <div class="eq-locations-panel">
+                            <span class="eq-locations-label">Unit Locations</span>
+                            <div class="eq-tags">
+                                <span class="eq-tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>T2 PACU</span>
+                                </span>
+                                <span class="eq-tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>T4 PACU</span>
+                                </span>
+                                <span class="eq-tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>T6 PACU</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action -->
+                    <div class="eq-action-panel">
+                        <button onclick="openSetup('servo')" class="eq-action-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                            <span>Follow Setup Procedure</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Ventilator Dräger Evita V800 -->
+                <div id="card-drager" class="equipment-card">
+                    <div>
+                        <div class="eq-header">
+                            <div>
+                                <span class="eq-badge">Ventilator</span>
+                                <h2 class="eq-name">Dräger Evita V800</h2>
+                                <p class="eq-maker">Dräger Medical</p>
+                            </div>
+                            <span class="eq-status">
+                                <span class="pulse-dot"></span>
+                                <span>Ready</span>
+                            </span>
+                        </div>
+
+                        <!-- Custom Embedded SVG Vector Illustration of Dräger Evita V800 -->
+                        <div class="eq-svg-container" onclick="openSetup('drager')">
+                            <div class="eq-overlay">
+                                <button class="eq-overlay-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span>Open Setup Guide</span>
+                                </button>
+                            </div>
+                            <svg width="130" height="180" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="30" y="185" width="100" height="15" rx="4" fill="#e2e8f0"/>
+                                <circle cx="42" cy="205" r="10" fill="#1e293b"/>
+                                <circle cx="42" cy="205" r="4" fill="#10b981"/>
+                                <circle cx="118" cy="205" r="10" fill="#1e293b"/>
+                                <circle cx="118" cy="205" r="4" fill="#10b981"/>
+                                <rect x="50" y="85" width="60" height="100" fill="#f1f5f9"/>
+                                <rect x="54" y="90" width="52" height="25" fill="#cbd5e1"/>
+                                <rect x="54" y="120" width="52" height="25" fill="#cbd5e1"/>
+                                <rect x="54" y="150" width="52" height="25" fill="#cbd5e1"/>
+                                <rect x="45" y="55" width="70" height="30" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+                                <circle cx="65" cy="70" r="4" fill="#60a5fa"/>
+                                <circle cx="95" cy="70" r="4" fill="#60a5fa"/>
+                                <rect x="25" y="10" width="110" height="42" rx="3" fill="#cbd5e1" stroke="#e2e8f0" stroke-width="2"/>
+                                <rect x="29" y="14" width="102" height="34" rx="1" fill="#000000"/>
+                                <rect x="33" y="17" width="94" height="6" fill="#fbbf24"/>
+                                <rect x="45" y="27" width="30" height="10" rx="1" fill="#60a5fa"/>
+                                <rect x="85" y="27" width="30" height="10" rx="1" fill="#475569"/>
+                                <circle cx="123" cy="40" r="5" fill="#cbd5e1" stroke="#fbbf24" stroke-width="1"/>
+                            </svg>
+                        </div>
+
+                        <!-- Locations Panel -->
+                        <div class="eq-locations-panel">
+                            <span class="eq-locations-label">Unit Locations</span>
+                            <div class="eq-tags">
+                                <span class="eq-tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>T4 PACU</span>
+                                </span>
+                                <span class="eq-tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>T6 PACU</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action -->
+                    <div class="eq-action-panel">
+                        <button onclick="openSetup('drager')" class="eq-action-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                            <span>Follow Setup Procedure</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Optiflow -->
+                <div id="card-optiflow" class="equipment-card">
+                    <div>
+                        <div class="eq-header">
+                            <div>
+                                <span class="eq-badge">HFNC Oxygen</span>
+                                <h2 class="eq-name">Optiflow</h2>
+                                <p class="eq-maker">Fisher & Paykel</p>
+                            </div>
+                            <span class="eq-status">
+                                <span class="pulse-dot"></span>
+                                <span>Ready</span>
+                            </span>
+                        </div>
+
+                        <!-- Custom Embedded SVG Vector Illustration of Optiflow -->
+                        <div class="eq-svg-container" onclick="openSetup('optiflow')">
+                            <div class="eq-overlay">
+                                <button class="eq-overlay-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    <span>Open Setup Guide</span>
+                                </button>
+                            </div>
+                            <svg width="130" height="180" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="35" y="195" width="90" height="10" rx="5" fill="#94a3b8"/>
+                                <circle cx="45" cy="207" r="6" fill="#475569"/>
+                                <circle cx="115" cy="207" r="6" fill="#475569"/>
+                                <line x1="80" y1="30" x2="80" y2="195" stroke="#64748b" stroke-width="4"/>
+                                <path d="M 68 30 Q 80 20 92 30" stroke="#64748b" stroke-width="3" fill="none"/>
+                                <rect x="62" y="90" width="36" height="36" rx="4" fill="#334155"/>
+                                <rect x="65" y="94" width="30" height="18" rx="2" fill="#38bdf8" opacity="0.6" stroke="#0891b2" stroke-width="1"/>
+                                <path d="M 70 102 C 30 110, 40 180, 50 150" stroke="#60a5fa" stroke-dasharray="2,2" stroke-width="4" fill="none"/>
+                                <rect x="68" y="70" width="24" height="18" rx="2" fill="#1e293b"/>
+                                <text x="73" y="82" fill="#a3e635" font-family="system-ui" font-size="6" font-weight="bold">37°C</text>
+                                <rect x="85" y="32" width="22" height="35" rx="3" fill="#cbd5e1" opacity="0.8" stroke="#e2e8f0" stroke-width="1.5"/>
+                                <line x1="96" y1="35" x2="96" y2="45" stroke="#60a5fa" stroke-width="2"/>
+                                <text x="89" y="58" fill="#1d4ed8" font-family="system-ui" font-size="5" font-weight="bold">WATER</text>
+                            </svg>
+                        </div>
+
+                        <!-- Locations Panel -->
+                        <div class="eq-locations-panel">
+                            <span class="eq-locations-label">Unit Locations</span>
+                            <div class="eq-tags">
+                                <span class="eq-tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span class="truncate">T6 Th8 Bay</span>
+                                </span>
+                                <span class="eq-tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span class="truncate">T6 Th1 Bay</span>
+                                </span>
+                                <span class="eq-tag">
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span class="truncate">T4 Th4 Bay</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action -->
+                    <div class="eq-action-panel">
+                        <button onclick="openSetup('optiflow')" class="eq-action-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                            <span>Follow Setup Procedure</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: INTERACTIVE STEP-BY-STEP SETUP ================= -->
+        <div id="page-setup" class="page-container hidden">
+            
+            <!-- Breadcrumb Navigation & Progress Header -->
+            <div class="setup-header">
+                <div class="setup-info-group">
+                    <button onclick="goHome()" class="back-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+                    <div>
+                        <div class="setup-pathway-indicators">
+                            <span>Inventory</span>
+                            <span>&gt;</span>
+                            <span id="setup-device-name-sub" class="setup-pathway-active">Servo-U</span>
+                        </div>
+                        <h1 id="setup-title-text" class="setup-title">Servo-U Checklist</h1>
+                    </div>
+                </div>
+
+                <!-- Custom Progress Bar -->
+                <div class="setup-progress-wrapper">
+                    <div class="setup-progress-labels">
+                        <span style="color: var(--text-muted);">Step progress status:</span>
+                        <span id="progress-percent" style="color: var(--primary);">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Interactive Checklist Layout -->
+            <div class="setup-layout">
+                
+                <!-- LEFT PANEL: STEPS CHECKLIST -->
+                <div class="setup-card-left">
+                    <div class="setup-card-header">
+                        <h3 class="setup-card-title">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);">
+                                <path d="M12 20h9M3 20h9M3 12h18M3 4h18"/>
+                            </svg>
+                            <span>Sequence Protocol</span>
+                        </h3>
+                        <button onclick="resetCurrentChecklist()" class="reset-btn">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                            </svg>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+
+                    <!-- Steps Scrollable Container -->
+                    <div id="steps-list" class="steps-container">
+                        <!-- Rendered Dynamically via JS -->
+                    </div>
+
+                    <!-- Completion Box (Hidden initially) -->
+                    <div id="success-message-box" class="success-box hidden">
+                        <div class="success-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <h4 class="success-title">System Pre-Use Verification Successful!</h4>
+                        <p class="success-desc">This device is validated, sterile-tested, and currently ready for clinical patient application in the PACU unit.</p>
+                        <button onclick="goHome()" class="success-return-btn">Return to Dashboard</button>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL: INTERACTIVE DEVICE SCREEN REPRESENTATION / GRAPHICAL SIMULATOR -->
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    
+                    <!-- Simulated Screen Panel -->
+                    <div class="simulator-panel">
+                        <!-- Bezel -->
+                        <div class="sim-bezel">
+                            <div class="sim-bezel-title">
+                                <span class="sim-indicator-dot"></span>
+                                <span id="sim-device-title-screen">Servo-U Screen</span>
+                            </div>
+                            <span class="sim-bezel-sub">STANDBY SIMULATOR</span>
+                        </div>
+
+                        <!-- Main Screen Display -->
+                        <div id="sim-display" class="sim-display-area">
+                            <!-- Rendered dynamically depending on progress of checklist -->
+                        </div>
+                    </div>
+
+                    <!-- Clinical Pro Tip Section -->
+                    <div class="tip-box">
+                        <div class="tip-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="tip-title">Clinical Verification Tip</h4>
+                            <p class="tip-desc">Always check that gas pipelines are locked securely into wall outlet mounts before starting. For any calibration fail alerts, replace the respiratory filter circuit first before retrying pre-checks.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ================= MODAL 1: AIRWAY ESCALATION PATHWAY ================= -->
+    <div id="modal-escalation" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header modal-header-escalation">
+                <div class="modal-title-group">
+                    <div class="modal-icon-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m16 16 3-3-3-3M10 8l3-3-3-3M4 16h11M4 5h6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="modal-title">Airway Escalation Pathway</h3>
+                        <p class="modal-subtitle">Step-by-step acute distress protocol</p>
+                    </div>
+                </div>
+                <button onclick="toggleModal('escalation', false)" class="modal-close-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="escalation-grid">
+                    <!-- Stage 1 -->
+                    <div class="stage-box stage-1">
+                        <div class="stage-num-badge">1</div>
+                        <h4 class="stage-title">Initial Support</h4>
+                        <p class="stage-desc">Chin lift, head tilt, jaw thrust. Supp. high-flow oxygen.</p>
+                    </div>
+
+                    <!-- Stage 2 -->
+                    <div class="stage-box stage-2">
+                        <div class="stage-num-badge">2</div>
+                        <h4 class="stage-title">High Flow Nasal</h4>
+                        <p class="stage-desc">Optiflow nasal cannula at 30-50L/min to optimize exchange.</p>
+                    </div>
+
+                    <!-- Stage 3 -->
+                    <div class="stage-box stage-3">
+                        <div class="stage-num-badge">3</div>
+                        <h4 class="stage-title">Non-Invasive Vent</h4>
+                        <p class="stage-desc">CPAP/BiPAP support using Servo-U/Dräger in NIV mode.</p>
+                    </div>
+
+                    <!-- Stage 4 -->
+                    <div class="stage-box stage-4">
+                        <div class="stage-num-badge">4</div>
+                        <h4 class="stage-title">Invasive Vent</h4>
+                        <p class="stage-desc">Endotracheal intubation (ETT). Open emergency kit immediately.</p>
+                    </div>
+                </div>
+
+                <div class="tip-box" style="background-color: var(--warning-light); border-color: #fde68a; color: #78350f;">
+                    <div class="tip-icon" style="color: var(--warning);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="tip-title" style="color: #78350f;">Critical Clinical Rule:</h4>
+                        <p class="tip-desc" style="color: #92400e;">If patient exhibits severe upper airway obstruction or progressive hypercapnic respiratory failure, bypass intermediate stages. Call the on-call anesthesiology consultant instantly.</p>
+                    </div>
+                </div>
+
+                <div class="border rounded-xl overflow-x-auto shadow-sm" style="margin-top: 20px; border: 1px solid var(--border-color);">
+                    <table class="w-full text-left border-collapse" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background-color: #f1f5f9; border-bottom: 1px solid var(--border-color); font-weight: bold;">
+                                <th style="padding: 10px 12px; font-size: 11px;">Severity</th>
+                                <th style="padding: 10px 12px; font-size: 11px;">Intervention</th>
+                                <th style="padding: 10px 12px; font-size: 11px;">Equipment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 10px 12px; font-weight: 600;">Mild Stridor</td>
+                                <td style="padding: 10px 12px;">Supp. O₂ & Positioning</td>
+                                <td style="padding: 10px 12px;">Nasal Cannula / Hudson Mask</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 10px 12px; font-weight: 600;">Moderate Distress</td>
+                                <td style="padding: 10px 12px;">High Flow Oxygen Therapy</td>
+                                <td style="padding: 10px 12px;">Optiflow System</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px 12px; font-weight: 600;">Severe Apnea</td>
+                                <td style="padding: 10px 12px;">ETT Emergency Intubation</td>
+                                <td style="padding: 10px 12px;">Ventilator + Intubation Kit</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="toggleModal('escalation', false)" class="eq-action-btn" style="width: auto; padding: 10px 24px;">Close View</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: EMERGENCY INTUBATION EQUIPMENT ================= -->
+    <div id="modal-emergency" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header modal-header-emergency">
+                <div class="modal-title-group">
+                    <div class="modal-icon-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="9" x2="12" y2="17"/><line x1="9" y1="12" x2="15" y2="12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="modal-title">Emergency Intubation Kit</h3>
+                        <p class="modal-subtitle">Essential rapid-sequence inventory</p>
+                    </div>
+                </div>
+                <button onclick="toggleModal('emergency', false)" class="modal-close-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="emergency-grid">
+                    <!-- Item 1 -->
+                    <div class="kit-item">
+                        <div class="kit-icon-wrapper kit-red">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="kit-item-title">Laryngoscope</h4>
+                            <p class="kit-item-desc">Mac 3 & 4 Blades.</p>
+                            <span class="kit-badge kit-red-badge">Critical</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="kit-item">
+                        <div class="kit-icon-wrapper kit-blue">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="kit-item-title">ET Tubes</h4>
+                            <p class="kit-item-desc">Sizes 6.5 to 8.0.</p>
+                            <span class="kit-badge kit-blue-badge">Standard</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="kit-item">
+                        <div class="kit-icon-wrapper kit-emerald">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="kit-item-title">Bougies</h4>
+                            <p class="kit-item-desc">Pre-lubed guides.</p>
+                            <span class="kit-badge kit-emerald-badge">Guider</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="kit-item">
+                        <div class="kit-icon-wrapper kit-purple">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="kit-item-title">BVM Mask</h4>
+                            <p class="kit-item-desc">Assembly + PEEP.</p>
+                            <span class="kit-badge kit-purple-badge">Vent</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box" style="margin-top: 20px; background-color: var(--danger-light); border-color: #fecdd3; color: #4c0519;">
+                    <div class="tip-icon" style="color: var(--danger);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="11" y2="17"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="tip-title" style="color: #4c0519;">Pre-Intubation Checklist</h4>
+                        <ul style="list-style-type: disc; padding-left: 16px; font-size: 11px; margin-top: 4px; display: flex; flex-direction: column; gap: 4px;">
+                            <li><strong>Pre-oxygenation:</strong> Ensure patient is optimized on 100% O₂ utilizing Optiflow HFNC.</li>
+                            <li><strong>Positioning:</strong> Position patient in optimal head elevated, sniffing position.</li>
+                            <li><strong>Suction:</strong> Verify suction is functioning at &gt;120 mmHg negative pressure.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="toggleModal('emergency', false)" class="eq-action-btn" style="width: auto; padding: 10px 24px;">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 3: CO2 CALIBRATION ================= -->
+    <div id="modal-calibrate" class="modal-overlay">
+        <div class="modal-container" style="max-width: 450px;">
+            <div class="modal-header modal-header-calibrate">
+                <div class="modal-title-group">
+                    <div class="modal-icon-wrapper" style="background-color: rgba(251, 191, 36, 0.2); color: #fbbf24;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="modal-title">EtCO₂ Sensor Calibration</h3>
+                        <p class="modal-subtitle">Zero calibration steps</p>
+                    </div>
+                </div>
+                <button onclick="toggleModal('calibrate', false)" class="modal-close-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body" style="text-align: center;">
+                <svg width="96" height="48" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 10px auto 20px;">
+                    <rect x="35" y="10" width="30" height="20" rx="3" fill="#334155"/>
+                    <line x1="5" y1="20" x2="35" y2="20" stroke="#475569" stroke-width="2"/>
+                    <line x1="65" y1="20" x2="95" y2="20" stroke="#475569" stroke-width="2"/>
+                    <circle cx="50" cy="20" r="4" fill="#fbbf24"/>
+                </svg>
+
+                <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; max-width: 320px; margin: 0 auto;">
+                    <div style="display: flex; gap: 10px;">
+                        <span style="background-color: var(--primary-light); color: var(--primary); font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; shrink: 0;">1</span>
+                        <div>
+                            <p style="font-weight: 700;">Select Sensor Options</p>
+                            <p style="font-size: 10px; color: var(--text-muted);">Choose "Sensor" tab, then highlight the "CO₂ sensor" field.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <span style="background-color: var(--primary-light); color: var(--primary); font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; shrink: 0;">2</span>
+                        <div>
+                            <p style="font-weight: 700;">Initiate Zero Calibration</p>
+                            <p style="font-size: 10px; color: var(--text-muted);">Tap "Start" to begin zero calibration testing diagnostics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button onclick="toggleModal('calibrate', false)" class="eq-action-btn" style="width: auto; padding: 10px 24px;">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Vanilla Interactive Routing Logic Script (No dependencies, 100% Reliable) -->
+    <script>
+        const state = {
+            currentPage: 'home',
+            activeSetupDevice: 'servo', // 'servo', 'drager', 'optiflow'
+            locationFilter: 'ALL',
+            steps: {
+                servo: [
+                    { title: "Connect Resources", desc: "Connect oxygen, medical gas pipelines and AC cable.", checked: false },
+                    { title: "Power Up System", desc: "Turn on Ventilator (using master toggle switch behind console).", checked: false },
+                    { title: "Set New Case Setup", desc: "Choose 'Yes' for new patient on active prompt screen.", checked: false },
+                    { title: "Run System Pre-Use Diagnostic", desc: "Choose 'Yes' for pre-use diagnostic check parameters.", checked: false },
+                    { title: "Run Interface Loop Loopback", desc: "Connect grey testing tube and press OK button.", checked: false },
+                    { title: "Deploy Patient Circuit", desc: "Connect sterile clinical patient breathing circuit.", checked: false },
+                    { title: "Perform Sealed Pressure Tests", desc: "Block Y-piece firmly by sterile sealing cap and tap OK.", checked: false },
+                    { title: "Unblock Airway Ports", desc: "Unblock the Y-piece entirely and tap OK. System is ready!", checked: false }
+                ],
+                drager: [
+                    { title: "Connect Gas & Power Lines", desc: "Connect oxygen, medical gas pipelines and AC cable.", checked: false },
+                    { title: "Initialize Standby Mode", desc: "Select 'New Patient' on standby display panel.", checked: false },
+                    { title: "Initiate Diagnostics Options", desc: "Choose 'No' for Validate test results, confirm with the rotary knob.", checked: false },
+                    { title: "Initiate System Diagnostics", desc: "Start System Test, confirm with the rotary knob.", checked: false },
+                    { title: "Verify Audiovisual Alarm", desc: "Confirm if an audible diagnostic warning alarm is heard.", checked: false },
+                    { title: "Check Connections Stability", desc: "Confirm the breathing circuit is connected properly.", checked: false },
+                    { title: "Humidifier Setup Options", desc: "Choose 'Yes' for active humidifier loop connection.", checked: false },
+                    { title: "Check Flow Sensor Placement", desc: "Confirm if the flow sensor is fitted correctly in port.", checked: false },
+                    { title: "Connect Pneumatic Dummy Lung", desc: "Connect standard calibration test lung.", checked: false },
+                    { title: "Verify/Calibrate Internal Gas Sensor", desc: "Calibrate internal gas sensor. Choose 'No' for using previous validated result.", checked: false },
+                    { title: "Validate Success Diagnostics", desc: "Wait for all tests completed until 'The system test was successful' is displayed.", checked: false },
+                    { title: "Breathing Circuit Sealing Test", desc: "Perform Breathing Circuit Test, Press 'Start' and confirm with the rotary knob.", checked: false },
+                    { title: "Seal Diagnostic Circuit Ports", desc: "Seal the patient port with red cap and confirm with OK.", checked: false },
+                    { title: "Verify Leakage Integrity", desc: "Start the leakage test.", checked: false },
+                    { title: "Open Airway Ports", desc: "Open the patient port and confirm with OK.", checked: false },
+                    { title: "Complete System Audit", desc: "Test done with 'Breathing Circuit test was successful'. System is now ready for use!", checked: false }
+                ],
+                optiflow: [
+                    { title: "Chamber Insertion Check", desc: "Slide humidification chamber securely onto the base heater plate.", checked: false },
+                    { title: "Remove Dust Caps", desc: "Remove protective blue dust caps from the chamber ports.", checked: false },
+                    { title: "Inhalation Circuit Connection", desc: "Connect blue heated inhalation breathing tube securely.", checked: false },
+                    { title: "Water Line Connection Check", desc: "Connect the sterile water bag to the chamber spike feed loop.", checked: false },
+                    { title: "Hanger Setup Check", desc: "Deploy chamber tube feed hanger bracket securely.", checked: false },
+                    { title: "System Power Up", desc: "Turn humidifier on, confirm water bag level and target of 37°C.", checked: false }
+                ]
+            }
+        };
+
+        // Navigation Controllers
+        function goHome() {
+            state.currentPage = 'home';
+            document.getElementById('page-home').classList.remove('hidden');
+            document.getElementById('page-setup').classList.add('hidden');
+            
+            // Update nav button state
+            document.getElementById('nav-btn-home').classList.add('active');
+            document.getElementById('nav-btn-setup').classList.remove('active');
+        }
+
+        function openActiveSetup() {
+            openSetup(state.activeSetupDevice);
+        }
+
+        function openSetup(device) {
+            state.activeSetupDevice = device;
+            state.currentPage = 'setup';
+            
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-setup').classList.remove('hidden');
+            
+            // Update nav button state
+            document.getElementById('nav-btn-home').classList.remove('active');
+            document.getElementById('nav-btn-setup').classList.add('active');
+
+            // Render Checklist Screen
+            renderChecklist();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Filter Controller
+        function setFilter(unit) {
+            state.locationFilter = unit;
+            
+            // Update active states
+            const buttons = ['filter-all', 'filter-t2', 'filter-t4', 'filter-t6'];
+            buttons.forEach(btnId => document.getElementById(btnId).classList.remove('active'));
+            
+            if(unit === 'ALL') document.getElementById('filter-all').classList.add('active');
+            else if(unit === 'T2 PACU') document.getElementById('filter-t2').classList.add('active');
+            else if(unit === 'T4 PACU') document.getElementById('filter-t4').classList.add('active');
+            else if(unit === 'T6 PACU') document.getElementById('filter-t6').classList.add('active');
+
+            // Apply card filters
+            toggleCardVisibility('card-servo', ['T2 PACU', 'T4 PACU', 'T6 PACU'].includes(unit) || unit === 'ALL');
+            toggleCardVisibility('card-drager', ['T4 PACU', 'T6 PACU'].includes(unit) || unit === 'ALL');
+            toggleCardVisibility('card-optiflow', ['T4 PACU', 'T6 PACU'].includes(unit) || unit === 'ALL');
+        }
+
+        function toggleCardVisibility(id, visible) {
+            const el = document.getElementById(id);
+            if (visible) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+        }
+
+        // Modal Controllers
+        function toggleModal(id, open) {
+            const overlay = document.getElementById('modal-' + id);
+            if (open) overlay.classList.add('open');
+            else overlay.classList.remove('open');
+        }
+
+        // Checklist State and Display Engines
+        function renderChecklist() {
+            const device = state.activeSetupDevice;
+            const steps = state.steps[device];
+            const listContainer = document.getElementById('steps-list');
+            listContainer.innerHTML = '';
+
+            // Update Labels
+            let friendlyName = "Servo-U";
+            if (device === 'drager') friendlyName = "Dräger V800";
+            if (device === 'optiflow') friendlyName = "Optiflow";
+
+            document.getElementById('setup-device-name-sub').innerText = friendlyName;
+            document.getElementById('setup-title-text').innerText = friendlyName + " Checklist";
+            document.getElementById('sim-device-title-screen').innerText = friendlyName + " Display";
+
+            steps.forEach((step, index) => {
+                const row = document.createElement('div');
+                row.className = `step-row ${step.checked ? 'checked' : ''}`;
+                row.onclick = () => toggleStep(index);
+
+                row.innerHTML = `
+                    <div class="checkbox-container">
+                        <div class="custom-checkbox">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="step-info-block">
+                        <div class="step-number-row">
+                            <span class="step-num-text">STEP ${index + 1}</span>
+                            ${step.checked ? '<span class="step-badge-status">Passed</span>' : ''}
+                        </div>
+                        <p class="step-title">${step.title}</p>
+                        <p class="step-desc">${step.desc}</p>
+                    </div>
+                `;
+                listContainer.appendChild(row);
+            });
+
+            updateProgress();
+            renderSimDisplay();
+        }
+
+        function toggleStep(index) {
+            const device = state.activeSetupDevice;
+            state.steps[device][index].checked = !state.steps[device][index].checked;
+            renderChecklist();
+        }
+
+        function resetCurrentChecklist() {
+            const device = state.activeSetupDevice;
+            state.steps[device].forEach(step => step.checked = false);
+            renderChecklist();
+        }
+
+        function calculateProgress() {
+            const steps = state.steps[state.activeSetupDevice];
+            const checkedCount = steps.filter(s => s.checked).length;
+            return Math.round((checkedCount / steps.length) * 100);
+        }
+
+        function updateProgress() {
+            const percent = calculateProgress();
+            document.getElementById('progress-percent').innerText = percent + '%';
+            document.getElementById('progress-bar-fill').style.width = percent + '%';
+
+            const successBox = document.getElementById('success-message-box');
+            if (percent === 100) {
+                successBox.classList.remove('hidden');
+                document.getElementById('steps-list').classList.add('hidden');
+            } else {
+                successBox.classList.add('hidden');
+                document.getElementById('steps-list').classList.remove('hidden');
+            }
+        }
+
+        // High-Fidelity Simulator Display Render Matrix (100% Client-Side Pure HTML Graphics)
+        function renderSimDisplay() {
+            const device = state.activeSetupDevice;
+            const steps = state.steps[device];
+            const display = document.getElementById('sim-display');
+            display.innerHTML = '';
+
+            let content = '';
+
+            if (device === 'servo') {
+                const powerOn = steps[1].checked;
+                const newPatient = steps[2].checked;
+                const tubeCheck = steps[4].checked;
+                const sealedCheck = steps[6].checked;
+                const completed = steps[7].checked;
+
+                if (!powerOn) {
+                    content = `
+                        <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #475569; gap: 8px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+                            <p style="font-size: 11px; font-weight: bold;">Device Powered Off</p>
+                        </div>
+                    `;
+                } else if (completed) {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #34d399; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">OPERATIONAL</span>
+                            <span style="font-size: 8px; color: #94a3b8;">FiO₂: 21%</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 24px; font-weight: 800; color: #34d399;">37°C</p>
+                            <p style="font-size: 9px; color: #64748b; font-weight: bold; text-transform: uppercase; margin-top: -2px;">Breathing Circuit Test OK</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 8px; color: #64748b; border-top: 1px solid #1e293b; pt: 8px;">
+                            <span>Rate: 12 bpm</span>
+                            <span>PEEP: 5 cmH₂O</span>
+                        </div>
+                    `;
+                } else if (sealedCheck) {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(235,191,36,0.2); border: 1px solid #f59e0b; color: #fbbf24; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">PRE-USE TEST</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 12px; font-weight: bold; color: #38bdf8;">Unblock Y-piece</p>
+                            <p style="font-size: 8px; color: #94a3b8; margin-top: 4px;">Press OK on ventilator screen to run final flow checks</p>
+                        </div>
+                    `;
+                } else if (tubeCheck) {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(235,191,36,0.2); border: 1px solid #f59e0b; color: #fbbf24; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">LEAK TEST</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 11px; font-weight: bold; color: #fecdd3; animation: beacon-animation 1s infinite alternate;">Please BLOCK Y-Piece</p>
+                            <p style="font-size: 8px; color: #94a3b8; margin-top: 4px;">Ensure cap is locked onto patient breathing circuit.</p>
+                        </div>
+                    `;
+                } else if (newPatient) {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(249,115,22,0.2); border: 1px solid #f97316; color: #fdba74; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">STANDBY</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 12px; font-weight: bold;">Run System Pre-Check?</p>
+                            <p style="font-size: 8px; color: #64748b; margin-top: 4px;">Choose YES on screen to check circuit metrics.</p>
+                        </div>
+                    `;
+                } else {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(249,115,22,0.2); border: 1px solid #f97316; color: #fdba74; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">STANDBY</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 11px; font-weight: bold; color: #cbd5e1;">Configure New Patient?</p>
+                            <p style="font-size: 8px; color: #64748b; margin-top: 2px;">Highlight option to configure target patient parameters.</p>
+                        </div>
+                    `;
+                }
+            } else if (device === 'drager') {
+                const powerOn = steps[0].checked;
+                const completed = steps[15].checked;
+                const leakCheck = steps[13].checked;
+                const capSealed = steps[12].checked;
+
+                if (!powerOn) {
+                    content = `
+                        <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #475569; gap: 8px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+                            <p style="font-size: 11px; font-weight: bold;">Screen Offline</p>
+                        </div>
+                    `;
+                } else if (completed) {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #34d399; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">DRÄGER ACTIVE</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 20px; font-weight: 800; color: #34d399;">System OK</p>
+                            <p style="font-size: 8px; color: #64748b; font-weight: bold; text-transform: uppercase;">Breathing circuit verified</p>
+                        </div>
+                    `;
+                } else if (leakCheck) {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(235,191,36,0.2); border: 1px solid #f59e0b; color: #fbbf24; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">TEST RUNNING</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 12px; font-weight: bold; color: #60a5fa; animation: beacon-animation 1s infinite alternate;">Testing Leakage...</p>
+                            <div style="width: 100px; height: 4px; background-color: #334155; border-radius: 2px; margin: 8px auto; overflow: hidden;">
+                                <div style="width: 60%; height: 100%; background-color: #60a5fa;"></div>
+                            </div>
+                        </div>
+                    `;
+                } else if (capSealed) {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(235,191,36,0.2); border: 1px solid #f59e0b; color: #fbbf24; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">STANDBY</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 11px; font-weight: bold; color: #ef4444;">Red Cap Fitted</p>
+                            <p style="font-size: 8px; color: #64748b; margin-top: 2px;">Seal port, press ROTARY KNOB to confirm.</p>
+                        </div>
+                    `;
+                } else {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(235,191,36,0.2); border: 1px solid #f59e0b; color: #fbbf24; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">STANDBY</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 11px; font-weight: bold;">System Self-Check</p>
+                            <p style="font-size: 8px; color: #64748b; margin-top: 2px;">Ensure Dummy Lung is fitted before starting.</p>
+                        </div>
+                    `;
+                }
+            } else if (device === 'optiflow') {
+                const powerOn = steps[5].checked;
+
+                if (!powerOn) {
+                    content = `
+                        <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #475569; gap: 8px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+                            <p style="font-size: 11px; font-weight: bold;">Heater Plate Off</p>
+                        </div>
+                    `;
+                } else {
+                    content = `
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <span style="background-color: rgba(16,185,129,0.2); border: 1px solid #10b981; color: #34d399; font-weight: bold; padding: 2px 8px; border-radius: 4px; font-size: 10px;">HEATING ACTIVE</span>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <p style="font-size: 28px; font-weight: 800; color: #a3e635;">37.0°C</p>
+                            <p style="font-size: 8px; color: #94a3b8; font-weight: bold; text-transform: uppercase; margin-top: -2px;">Stable Temp Reached</p>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 8px; color: #64748b; border-top: 1px solid #1e293b; pt: 8px;">
+                            <span>Flow: 50 L/min</span>
+                            <span>Water level: OK</span>
+                        </div>
+                    `;
+                }
+            }
+
+            display.innerHTML = content;
+        }
+
+        // Initialize App State
+        window.onload = function() {
+            setFilter('ALL');
+        };
+    </script>
+</body>
+</html>
